@@ -40,7 +40,11 @@ MODEL_LIST = ["CLIP-B/16", "CLIP-L/14@336",
               "ViLT"]
 
 def load_model(model_name, expand_text=False, checkpoint_path='', is_stv=False):
-    pretrained_paths = config["pretrained_paths"]
+    # Default to empty dict when config.yaml is absent so the CLIP-L/14@336
+    # branch (which doesn't consult `pretrained_paths`) still works out of the
+    # box as a library. Branches that index into `pretrained_paths` will still
+    # raise KeyError, preserving upstream behavior.
+    pretrained_paths = config.get("pretrained_paths", {})
 
     if model_name.lower() == 'clip-b/16':
         model_path = 'ViT-B/16'
