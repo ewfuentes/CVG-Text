@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crosstext2loc"
+version = "0.1.0.dev0"
+description = "Installable packaging of the yejy53/CVG-Text CrossText2Loc model loader and utilities."
+authors = [{name = "yejy53 et al. (upstream)"}]
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "Pillow",
+    "tqdm",
+    "pyyaml",
+    "transformers",
+    "clip @ git+https://github.com/openai/CLIP.git",
+]
+
+[tool.setuptools.packages.find]
+include = ["crosstext2loc*"]
